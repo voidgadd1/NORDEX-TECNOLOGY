@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="pt-BR" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nordex - Sites Profissionais por Assinatura | Design Premium &amp; Conversão</title>
+  <meta name="description" content="Sites profissionais por assinatura. Design premium, responsivo, com WhatsApp integrado, hospedagem e manutenção inclusas. A partir de R$297/mês.">
+  <meta property="og:title" content="Sites Profissionais por Assinatura">
+  <meta property="og:description" content="Transforme visitantes em clientes com sites modernos e focados em conversão.">
+  <meta property="og:type" content="website">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: { outfit: ['Outfit', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] }
+    }
+  }
+}
+</script>
+  <style>
+html, body { height: 100%; margin: 0; }
+* { scroll-behavior: smooth; }
+
+/* Grid pattern */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(59,130,246,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59,130,246,0.05) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Glow effect */
+.glow-blue { box-shadow: 0 0 40px rgba(59,130,246,0.3), 0 0 80px rgba(59,130,246,0.1); }
+.glow-text { text-shadow: 0 0 40px rgba(59,130,246,0.5); }
+
+/* Animations */
+@keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+@keyframes pulse-glow { 0%,100% { box-shadow: 0 0 20px rgba(37,211,102,0.4); } 50% { box-shadow: 0 0 40px rgba(37,211,102,0.7); } }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes slideRight { from { width:0; } to { width:100%; } }
+
+.anim-fade-up { animation: fadeUp 0.8s ease both; }
+.anim-fade-up-d1 { animation: fadeUp 0.8s ease 0.1s both; }
+.anim-fade-up-d2 { animation: fadeUp 0.8s ease 0.2s both; }
+.anim-fade-up-d3 { animation: fadeUp 0.8s ease 0.3s both; }
+.anim-fade-up-d4 { animation: fadeUp 0.8s ease 0.4s both; }
+.anim-fade-in { animation: fadeIn 1s ease both; }
+.anim-float { animation: float 6s ease-in-out infinite; }
+.anim-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+
+/* Cards */
+.card-hover { transition: all 0.4s cubic-bezier(0.4,0,0.2,1); }
+.card-hover:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(59,130,246,0.15); }
+
+/* Scroll reveal */
+.reveal { opacity:0; transform:translateY(30px); transition: all 0.7s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+/* Gradient border */
+.gradient-border { position:relative; }
+.gradient-border::before {
+  content:''; position:absolute; inset:-1px; border-radius:inherit;
+  background: linear-gradient(135deg, #3b82f6, #1e40af, #3b82f6);
+  z-index:-1;
+}
+
+/* WhatsApp float */
+.whatsapp-float {
+  position:fixed; bottom:24px; right:24px; z-index:9999;
+  width:60px; height:60px; border-radius:50%;
+  background:#25d366; display:flex; align-items:center; justify-content:center;
+  cursor:pointer; transition: all 0.3s ease;
+}
+.whatsapp-float:hover { transform:scale(1.1); }
+
+/* Nav */
+.nav-blur { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+
+/* Price tag */
+.price-shine { position:relative; overflow:hidden; }
+.price-shine::after {
+  content:''; position:absolute; top:-50%; left:-50%; width:200%; height:200%;
+  background: linear-gradient(transparent, rgba(255,255,255,0.05), transparent);
+  transform: rotate(30deg); transition: all 0.6s;
+}
+.price-shine:hover::after { left:100%; }
+
+/* Testimonial */
+.testimonial-card { border-left: 3px solid #3b82f6; }
+</style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-gray-950 text-gray-100 font-outfit overflow-auto">
+  <!-- NAV -->
+  <nav class="fixed top-0 left-0 w-full z-50 nav-blur bg-gray-950/80 border-b border-white/5">
+   <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="#hero" class="flex items-center gap-2">
+     <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center font-bold text-sm">
+      <->
+     </div><span class="font-bold text-lg tracking-tight">NOR<span class="text-blue-400">DEX</span></span> </a>
+    <div class="hidden md:flex items-center gap-8 text-sm text-gray-400">
+     <a href="#sobre" class="hover:text-white transition">Sobre</a> <a href="#servicos" class="hover:text-white transition">Serviços</a> <a href="#diferenciais" class="hover:text-white transition">Diferenciais</a> <a href="#depoimentos" class="hover:text-white transition">Depoimentos</a> <a href="https://wa.me/5585997394679?text=Olá! Quero saber mais sobre os sites profissionais." target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-500 text-white px-5 py-2 rounded-lg font-medium transition">Falar no WhatsApp</a>
+    </div><button id="mobileMenuBtn" class="md:hidden text-gray-400 hover:text-white"><i data-lucide="menu" style="width:24px;height:24px;"></i></button>
+   </div>
+   <div id="mobileMenu" class="hidden md:hidden bg-gray-900/95 border-t border-white/5 px-6 py-4 space-y-3">
+    <a href="#sobre" class="block text-gray-300 hover:text-white py-2">Sobre</a> <a href="#servicos" class="block text-gray-300 hover:text-white py-2">Serviços</a> <a href="#diferenciais" class="block text-gray-300 hover:text-white py-2">Diferenciais</a> <a href="#depoimentos" class="block text-gray-300 hover:text-white py-2">Depoimentos</a> <a href="https://wa.me/5585997394679?text=Olá! Quero saber mais." target="_blank" rel="noopener noreferrer" class="block bg-blue-600 text-white text-center py-3 rounded-lg font-medium">Falar no WhatsApp</a>
+   </div>
+  </nav><!-- HERO -->
+  <section id="hero" class="relative min-h-screen flex items-center grid-bg pt-20">
+   <div class="absolute inset-0 bg-gradient-to-b from-blue-950/30 via-transparent to-gray-950"></div>
+   <div class="absolute top-20 right-10 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"></div>
+   <div class="absolute bottom-20 left-10 w-72 h-72 bg-blue-700/10 rounded-full blur-3xl"></div>
+   <div class="relative max-w-7xl mx-auto px-6 py-20 grid lg:grid-cols-2 gap-16 items-center w-full">
+    <div>
+     <div class="anim-fade-up inline-flex items-center gap-2 bg-blue-500/10 border border-blue-500/20 rounded-full px-4 py-1.5 text-blue-400 text-sm font-medium mb-6">
+      <i data-lucide="zap" style="width:14px;height:14px;"></i> Sites que convertem
+     </div>
+     <h1 id="heroTitle" class="anim-fade-up-d1 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">Seu site profissional<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-blue-600 glow-text">sem custo inicial.</span></h1>
+     <p id="heroSubtitle" class="anim-fade-up-d2 mt-6 text-lg text-gray-400 max-w-lg leading-relaxed">Design premium, responsivo, com WhatsApp integrado, hospedagem e manutenção. Tudo por uma assinatura simples.</p>
+     <div class="anim-fade-up-d3 mt-8 flex flex-wrap gap-4">
+      <a href="https://wa.me/5585997394679?text=Olá! Quero meu site profissional." target="_blank" rel="noopener noreferrer" class="group bg-blue-600 hover:bg-blue-500 text-white px-8 py-4 rounded-xl font-semibold transition-all flex items-center gap-2 glow-blue"> Quero meu site <i data-lucide="arrow-right" style="width:18px;height:18px;" class="group-hover:translate-x-1 transition-transform"></i> </a> <a href="#servicos" class="border border-white/10 hover:border-white/30 text-gray-300 hover:text-white px-8 py-4 rounded-xl font-semibold transition-all">Ver planos</a>
+     </div>
+     <div class="anim-fade-up-d4 mt-10 flex items-center gap-6 text-sm text-gray-500">
+      <span class="flex items-center gap-1.5"><i data-lucide="check-circle" style="width:16px;height:16px;" class="text-blue-400"></i> Sem fidelidade</span> <span class="flex items-center gap-1.5"><i data-lucide="check-circle" style="width:16px;height:16px;" class="text-blue-400"></i> Entrega rápida</span> <span class="flex items-center gap-1.5"><i data-lucide="check-circle" style="width:16px;height:16px;" class="text-blue-400"></i> Suporte incluso</span>
+     </div>
+    </div>
+    <div class="hidden lg:flex justify-center anim-fade-in">
+     <div class="relative anim-float">
+      <div class="w-80 h-52 rounded-2xl bg-gradient-to-br from-gray-800 to-gray-900 border border-white/10 p-4 shadow-2xl">
+       <div class="flex gap-1.5 mb-3">
+        <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
+        <div class="w-3 h-3 rounded-full bg-yellow-500/80"></div>
+        <div class="w-3 h-3 rounded-full bg-green-500/80"></div>
+       </div>
+       <div class="space-y-2">
+        <div class="h-3 w-3/4 bg-blue-500/30 rounded"></div>
+        <div class="h-2 w-full bg-white/5 rounded"></div>
+        <div class="h-2 w-5/6 bg-white/5 rounded"></div>
+        <div class="mt-4 flex gap-2">
+         <div class="h-8 w-20 bg-blue-600/40 rounded-md"></div>
+         <div class="h-8 w-20 bg-white/5 rounded-md"></div>
+        </div>
+       </div>
+      </div>
+      <div class="absolute -bottom-6 -right-6 w-40 h-28 rounded-xl bg-gradient-to-br from-gray-800 to-gray-900 border border-blue-500/20 p-3 shadow-xl">
+       <div class="h-2 w-2/3 bg-blue-400/40 rounded mb-2"></div>
+       <div class="h-2 w-full bg-white/5 rounded mb-1"></div>
+       <div class="h-2 w-4/5 bg-white/5 rounded"></div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- SOBRE -->
+  <section id="sobre" class="py-24 relative">
+   <div class="max-w-7xl mx-auto px-6">
+    <div class="reveal grid lg:grid-cols-2 gap-16 items-center">
+     <div>
+      <span class="text-blue-400 font-mono text-sm tracking-wider uppercase">Sobre nós</span>
+      <h2 class="mt-3 text-3xl sm:text-4xl font-bold tracking-tight">Criamos sites que<br><span class="text-blue-400">geram resultados.</span></h2>
+      <p id="aboutText" class="mt-6 text-gray-400 leading-relaxed max-w-lg">Somos especialistas em criar sites profissionais focados em conversão. Nossa abordagem combina design premium com estratégia de negócios, entregando páginas que realmente transformam visitantes em clientes. Sem complicação, sem custo inicial.</p>
+      <div class="mt-8 grid grid-cols-3 gap-6">
+       <div class="text-center">
+        <div class="text-3xl font-bold text-blue-400">
+         150+
+        </div>
+        <div class="text-sm text-gray-500 mt-1">
+         Sites entregues
+        </div>
+       </div>
+       <div class="text-center">
+        <div class="text-3xl font-bold text-blue-400">
+         98%
+        </div>
+        <div class="text-sm text-gray-500 mt-1">
+         Satisfação
+        </div>
+       </div>
+       <div class="text-center">
+        <div class="text-3xl font-bold text-blue-400">
+         3x
+        </div>
+        <div class="text-sm text-gray-500 mt-1">
+         Mais contatos
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="grid grid-cols-2 gap-4">
+      <div class="bg-gray-900/60 border border-white/5 rounded-2xl p-6 card-hover">
+       <i data-lucide="code-2" style="width:28px;height:28px;" class="text-blue-400 mb-3"></i>
+       <h3 class="font-semibold">Código limpo</h3>
+       <p class="text-sm text-gray-500 mt-1">Performance otimizada e SEO</p>
+      </div>
+      <div class="bg-gray-900/60 border border-white/5 rounded-2xl p-6 card-hover">
+       <i data-lucide="smartphone" style="width:28px;height:28px;" class="text-blue-400 mb-3"></i>
+       <h3 class="font-semibold">Responsivo</h3>
+       <p class="text-sm text-gray-500 mt-1">Perfeito em qualquer tela</p>
+      </div>
+      <div class="bg-gray-900/60 border border-white/5 rounded-2xl p-6 card-hover">
+       <i data-lucide="shield-check" style="width:28px;height:28px;" class="text-blue-400 mb-3"></i>
+       <h3 class="font-semibold">Seguro</h3>
+       <p class="text-sm text-gray-500 mt-1">SSL e proteção inclusa</p>
+      </div>
+      <div class="bg-gray-900/60 border border-white/5 rounded-2xl p-6 card-hover">
+       <i data-lucide="rocket" style="width:28px;height:28px;" class="text-blue-400 mb-3"></i>
+       <h3 class="font-semibold">Rápido</h3>
+       <p class="text-sm text-gray-500 mt-1">Carregamento ultrarrápido</p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- SERVIÇOS -->
+  <section id="servicos" class="py-24 relative">
+   <div class="absolute inset-0 bg-gradient-to-b from-transparent via-blue-950/10 to-transparent"></div>
+   <div class="relative max-w-7xl mx-auto px-6">
+    <div class="text-center reveal">
+     <span class="text-blue-400 font-mono text-sm tracking-wider uppercase">Nossos planos</span>
+     <h2 class="mt-3 text-3xl sm:text-4xl font-bold tracking-tight">Escolha o plano ideal<br>
+       para o seu negócio</h2>
+    </div>
+    <div class="mt-16 grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+     <!-- Assinatura -->
+     <div class="reveal bg-gray-900/60 border border-white/10 rounded-3xl p-8 card-hover price-shine">
+      <div class="inline-flex items-center gap-2 bg-blue-500/10 border border-blue-500/20 rounded-full px-3 py-1 text-blue-400 text-xs font-medium mb-4">
+       Mais popular
+      </div>
+      <h3 class="text-xl font-bold">Site por Assinatura</h3>
+      <p class="text-gray-500 text-sm mt-2">Ideal para quem quer presença online profissional sem investimento alto.</p>
+      <div class="mt-6"><span class="text-4xl font-extrabold text-white">R$297</span><span class="text-gray-500">/mês</span>
+      </div>
+      <ul class="mt-6 space-y-3 text-sm text-gray-300">
+       <li class="flex items-center gap-2"><i data-lucide="check" style="width:16px;height:16px;" class="text-blue-400"></i> Sem custo inicial</li>
+       <li class="flex items-center gap-2"><i data-lucide="check" style="width:16px;height:16px;" class="text-blue-400"></i> Site moderno e responsivo</li>
+       <li class="flex items-center gap-2"><i data-lucide="check" style="width:16px;height:16px;" class="text-blue-400"></i> WhatsApp integrado</li>
+       <li class="flex items-center gap-2"><i data-lucide="check" style="width:16px;height:16px;" class="text-blue-400"></i> Hospedagem inclusa</li>
+       <li class="flex items-center gap-2"><i data-lucide="check" style="width:16px;height:16px;" class="text-blue-400"></i> Manutenção inclusa</li>
+       <li class="flex items-center gap-2"><i data-lucide="check" style="width:16px;height:16px;" class="text-blue-400"></i> Atualizações básicas</li>
+      </ul><a href="https://wa.me/5585997394679?text=Olá! Tenho interesse no plano de assinatura mensal." target="_blank" rel="noopener noreferrer" class="mt-8 block text-center bg-blue-600 hover:bg-blue-500 text-white py-3.5 rounded-xl font-semibold transition glow-blue">Começar agora</a>
+     </div><!-- Landing Page -->
+     <div class="reveal bg-gray-900/60 border border-blue-500/30 rounded-3xl p-8 card-hover price-shine relative overflow-hidden">
+      <div class="absolute top-0 right-0 bg-gradient-to-l from-blue-600 to-blue-500 text-white text-xs font-bold px-4 py-1.5 rounded-bl-xl">
+       PREMIUM
+      </div>
+      <h3 class="text-xl font-bold mt-4">Landing Page Profissional</h3>
+      <p class="text-gray-500 text-sm mt-2">Página focada em conversão para tráfego pago e captação de leads.</p>
+      <div class="mt-6"><span class="text-4xl font-extrabold text-white">R$697</span><span class="text-gray-500"> único</span>
+      </div>
+      <ul class="mt-6 space-y-3 text-sm text-gray-300">
+       <li class="flex items-center gap-2"><i data-lucide="check" style="width:16px;height:16px;" class="text-blue-400"></i> Design premium</li>
+       <li class="flex items-center gap-2"><i data-lucide="check" style="width:16px;height:16px;" class="text-blue-400"></i> Responsiva para celular</li>
+       <li class="flex items-center gap-2"><i data-lucide="check" style="width:16px;height:16px;" class="text-blue-400"></i> Integração com WhatsApp</li>
+       <li class="flex items-center gap-2"><i data-lucide="check" style="width:16px;height:16px;" class="text-blue-400"></i> SEO básico</li>
+       <li class="flex items-center gap-2"><i data-lucide="check" style="width:16px;height:16px;" class="text-blue-400"></i> Performance otimizada</li>
+       <li class="flex items-center gap-2"><i data-lucide="check" style="width:16px;height:16px;" class="text-blue-400"></i> Publicação online inclusa</li>
+       <li class="flex items-center gap-2"><i data-lucide="check" style="width:16px;height:16px;" class="text-blue-400"></i> Entrega rápida</li>
+      </ul><a href="https://wa.me/5585997394679?text=Olá! Tenho interesse na Landing Page Profissional." target="_blank" rel="noopener noreferrer" class="mt-8 block text-center bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white py-3.5 rounded-xl font-semibold transition">Solicitar orçamento</a>
+     </div>
+    </div>
+    <p class="text-center text-gray-600 text-sm mt-8">Ideal para negócios locais • tráfego pago • captação de leads • lançamentos</p>
+   </div>
+  </section><!-- DIFERENCIAIS -->
+  <section id="diferenciais" class="py-24">
+   <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center reveal">
+     <span class="text-blue-400 font-mono text-sm tracking-wider uppercase">Por que nos escolher</span>
+     <h2 class="mt-3 text-3xl sm:text-4xl font-bold tracking-tight">Diferenciais que<br><span class="text-blue-400">fazem a diferença.</span></h2>
+    </div>
+    <div class="mt-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+     <div class="reveal bg-gray-900/40 border border-white/5 rounded-2xl p-8 card-hover group">
+      <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center mb-5 group-hover:bg-blue-500/20 transition"><i data-lucide="credit-card" style="width:22px;height:22px;" class="text-blue-400"></i>
+      </div>
+      <h3 class="font-bold text-lg">Sem custo inicial</h3>
+      <p class="text-gray-500 text-sm mt-2 leading-relaxed">Comece sem investimento. Pague apenas a mensalidade e tenha um site profissional rodando.</p>
+     </div>
+     <div class="reveal bg-gray-900/40 border border-white/5 rounded-2xl p-8 card-hover group">
+      <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center mb-5 group-hover:bg-blue-500/20 transition"><i data-lucide="palette" style="width:22px;height:22px;" class="text-blue-400"></i>
+      </div>
+      <h3 class="font-bold text-lg">Design exclusivo</h3>
+      <p class="text-gray-500 text-sm mt-2 leading-relaxed">Cada site é criado do zero, com identidade visual única para o seu negócio.</p>
+     </div>
+     <div class="reveal bg-gray-900/40 border border-white/5 rounded-2xl p-8 card-hover group">
+      <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center mb-5 group-hover:bg-blue-500/20 transition"><i data-lucide="message-circle" style="width:22px;height:22px;" class="text-blue-400"></i>
+      </div>
+      <h3 class="font-bold text-lg">WhatsApp integrado</h3>
+      <p class="text-gray-500 text-sm mt-2 leading-relaxed">Botão flutuante e CTAs estratégicos para converter visitantes em contatos diretos.</p>
+     </div>
+     <div class="reveal bg-gray-900/40 border border-white/5 rounded-2xl p-8 card-hover group">
+      <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center mb-5 group-hover:bg-blue-500/20 transition"><i data-lucide="server" style="width:22px;height:22px;" class="text-blue-400"></i>
+      </div>
+      <h3 class="font-bold text-lg">Hospedagem inclusa</h3>
+      <p class="text-gray-500 text-sm mt-2 leading-relaxed">Servidor rápido e seguro incluso. Você não precisa se preocupar com nada técnico.</p>
+     </div>
+     <div class="reveal bg-gray-900/40 border border-white/5 rounded-2xl p-8 card-hover group">
+      <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center mb-5 group-hover:bg-blue-500/20 transition"><i data-lucide="wrench" style="width:22px;height:22px;" class="text-blue-400"></i>
+      </div>
+      <h3 class="font-bold text-lg">Manutenção inclusa</h3>
+      <p class="text-gray-500 text-sm mt-2 leading-relaxed">Atualizações, ajustes e suporte contínuo sem custos extras.</p>
+     </div>
+     <div class="reveal bg-gray-900/40 border border-white/5 rounded-2xl p-8 card-hover group">
+      <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center mb-5 group-hover:bg-blue-500/20 transition"><i data-lucide="trending-up" style="width:22px;height:22px;" class="text-blue-400"></i>
+      </div>
+      <h3 class="font-bold text-lg">Focado em conversão</h3>
+      <p class="text-gray-500 text-sm mt-2 leading-relaxed">Estratégia de UX e copywriting para maximizar seus resultados.</p>
+     </div>
+    </div>
+   </div>
+  </section><!-- GALERIA -->
+  <section id="galeria" class="py-24 relative">
+   <div class="absolute inset-0 bg-gradient-to-b from-transparent via-blue-950/10 to-transparent"></div>
+   <div class="relative max-w-7xl mx-auto px-6">
+    <div class="text-center reveal">
+     <span class="text-blue-400 font-mono text-sm tracking-wider uppercase">Nosso trabalho</span>
+     <h2 class="mt-3 text-3xl sm:text-4xl font-bold tracking-tight">Projetos que<br><span class="text-blue-400">inspiram confiança.</span></h2>
+    </div>
+    <div class="mt-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+     <div class="reveal group relative rounded-2xl overflow-hidden bg-gray-900 border border-white/5 card-hover aspect-video flex items-center justify-center">
+      <div class="absolute inset-0 bg-gradient-to-br from-blue-600/20 to-purple-600/10"></div>
+      <div class="relative p-6 text-center">
+       <div class="w-full bg-gray-800/60 rounded-xl p-4 mb-3 border border-white/5">
+        <div class="h-2 w-1/2 bg-blue-500/40 rounded mb-2 mx-auto"></div>
+        <div class="h-1.5 w-3/4 bg-white/10 rounded mb-1 mx-auto"></div>
+        <div class="h-1.5 w-2/3 bg-white/10 rounded mx-auto"></div>
+       </div>
+       <p class="text-sm font-medium text-gray-300">E-commerce Premium</p>
+      </div>
+     </div>
+     <div class="reveal group relative rounded-2xl overflow-hidden bg-gray-900 border border-white/5 card-hover aspect-video flex items-center justify-center">
+      <div class="absolute inset-0 bg-gradient-to-br from-emerald-600/20 to-blue-600/10"></div>
+      <div class="relative p-6 text-center">
+       <div class="w-full bg-gray-800/60 rounded-xl p-4 mb-3 border border-white/5">
+        <div class="h-2 w-1/2 bg-emerald-500/40 rounded mb-2 mx-auto"></div>
+        <div class="h-1.5 w-3/4 bg-white/10 rounded mb-1 mx-auto"></div>
+        <div class="h-1.5 w-2/3 bg-white/10 rounded mx-auto"></div>
+       </div>
+       <p class="text-sm font-medium text-gray-300">Clínica Médica</p>
+      </div>
+     </div>
+     <div class="reveal group relative rounded-2xl overflow-hidden bg-gray-900 border border-white/5 card-hover aspect-video flex items-center justify-center">
+      <div class="absolute inset-0 bg-gradient-to-br from-amber-600/20 to-red-600/10"></div>
+      <div class="relative p-6 text-center">
+       <div class="w-full bg-gray-800/60 rounded-xl p-4 mb-3 border border-white/5">
+        <div class="h-2 w-1/2 bg-amber-500/40 rounded mb-2 mx-auto"></div>
+        <div class="h-1.5 w-3/4 bg-white/10 rounded mb-1 mx-auto"></div>
+        <div class="h-1.5 w-2/3 bg-white/10 rounded mx-auto"></div>
+       </div>
+       <p class="text-sm font-medium text-gray-300">Restaurante Gourmet</p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- DEPOIMENTOS -->
+  <section id="depoimentos" class="py-24">
+   <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center reveal">
+     <span class="text-blue-400 font-mono text-sm tracking-wider uppercase">Depoimentos</span>
+     <h2 class="mt-3 text-3xl sm:text-4xl font-bold tracking-tight">O que nossos clientes<br><span class="text-blue-400">dizem sobre nós.</span></h2>
+    </div>
+    <div class="mt-16 grid md:grid-cols-3 gap-8">
+     <div class="reveal testimonial-card bg-gray-900/40 border border-white/5 rounded-2xl p-8">
+      <div class="flex gap-1 mb-4">
+       ★★★★★
+      </div>
+      <p class="text-gray-300 text-sm leading-relaxed">"Meu site ficou incrível. Em menos de uma semana já estava recebendo contatos pelo WhatsApp. Recomendo demais!"</p>
+      <div class="mt-6 flex items-center gap-3">
+       <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-sm font-bold">
+        M
+       </div>
+       <div>
+        <div class="font-semibold text-sm">
+         Marcos Oliveira
+        </div>
+        <div class="text-xs text-gray-500">
+         Dono de restaurante
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="reveal testimonial-card bg-gray-900/40 border border-white/5 rounded-2xl p-8">
+      <div class="flex gap-1 mb-4">
+       ★★★★★
+      </div>
+      <p class="text-gray-300 text-sm leading-relaxed">"Profissionalismo do início ao fim. O design é moderno e meus clientes sempre elogiam. Valeu cada centavo."</p>
+      <div class="mt-6 flex items-center gap-3">
+       <div class="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center text-sm font-bold">
+        C
+       </div>
+       <div>
+        <div class="font-semibold text-sm">
+         Camila Santos
+        </div>
+        <div class="text-xs text-gray-500">
+         Advogada
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="reveal testimonial-card bg-gray-900/40 border border-white/5 rounded-2xl p-8">
+      <div class="flex gap-1 mb-4">
+       ★★★★★
+      </div>
+      <p class="text-gray-300 text-sm leading-relaxed">"Triplicou meus contatos. A landing page é perfeita para tráfego pago. Atendimento nota 10."</p>
+      <div class="mt-6 flex items-center gap-3">
+       <div class="w-10 h-10 rounded-full bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center text-sm font-bold">
+        R
+       </div>
+       <div>
+        <div class="font-semibold text-sm">
+         Rafael Lima
+        </div>
+        <div class="text-xs text-gray-500">
+         Personal Trainer
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- CTA FINAL -->
+  <section id="cta" class="py-24 relative">
+   <div class="absolute inset-0 bg-gradient-to-b from-transparent via-blue-950/20 to-transparent"></div>
+   <div class="relative max-w-3xl mx-auto px-6 text-center reveal">
+    <div class="bg-gray-900/60 border border-blue-500/20 rounded-3xl p-12 sm:p-16">
+     <i data-lucide="message-circle" style="width:48px;height:48px;" class="text-blue-400 mx-auto mb-6"></i>
+     <h2 id="ctaTitle" class="text-3xl sm:text-4xl font-bold tracking-tight">Pronto para ter seu<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-blue-600">site profissional?</span></h2>
+     <p class="mt-4 text-gray-400 max-w-md mx-auto">Fale conosco agora pelo WhatsApp e descubra como podemos transformar seu negócio online.</p><a href="https://wa.me/5585997394679?text=Olá! Quero saber mais sobre os sites profissionais." target="_blank" rel="noopener noreferrer" class="mt-8 inline-flex items-center gap-3 bg-green-600 hover:bg-green-500 text-white px-10 py-4 rounded-xl font-semibold transition-all text-lg" style="box-shadow: 0 0 30px rgba(37,211,102,0.3);">
+      <svg viewbox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+      </svg> Chamar no WhatsApp </a>
+    </div>
+   </div>
+  </section><!-- FOOTER -->
+  <footer class="border-t border-white/5 py-16">
+   <div class="max-w-7xl mx-auto px-6">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+     <div>
+      <div class="flex items-center gap-2 mb-4">
+       <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center font-bold text-xs">
+        N
+       </div><span class="font-bold text-lg">Nordex</span>
+      </div>
+      <p class="text-gray-500 text-sm leading-relaxed">Sites profissionais por assinatura. Design premium, conversão real.</p>
+     </div>
+     <div>
+      <h4 class="font-semibold mb-4 text-sm uppercase tracking-wider text-gray-400">Contato</h4>
+      <div class="space-y-2 text-sm text-gray-500">
+       <p class="flex items-center gap-2"><i data-lucide="phone" style="width:14px;height:14px;" class="text-blue-400"></i> (85) 99739-4679</p>
+       <p class="flex items-center gap-2"><i data-lucide="mail" style="width:14px;height:14px;" class="text-blue-400"></i> contato@sitespro.com</p>
+      </div>
+     </div>
+     <div>
+      <h4 class="font-semibold mb-4 text-sm uppercase tracking-wider text-gray-400">Redes Sociais</h4>
+      <div class="space-y-2 text-sm text-gray-500">
+       <a href="https://instagram.com/i.gadelhaa" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:text-white transition"><i data-lucide="instagram" style="width:14px;height:14px;" class="text-blue-400"></i> @i.gadelhaa</a> <a href="https://wa.me/5585997394679" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:text-white transition"><i data-lucide="message-circle" style="width:14px;height:14px;" class="text-blue-400"></i> WhatsApp</a>
+      </div>
+     </div>
+     <div>
+      <h4 class="font-semibold mb-4 text-sm uppercase tracking-wider text-gray-400">Horário</h4>
+      <div class="space-y-2 text-sm text-gray-500">
+       <p>Seg - Sex: 9h às 18h</p>
+       <p>Sáb: 9h às 13h</p>
+       <p>Dom: Fechado</p>
+      </div>
+     </div>
+    </div>
+    <div class="mt-12 pt-8 border-t border-white/5 text-center">
+     <p id="footerText" class="text-gray-600 text-sm">© 2024 Nordex. Todos os direitos reservados.</p>
+    </div>
+   </div>
+  </footer><!-- WHATSAPP FLUTUANTE --> <a href="https://wa.me/5585997394679?text=Olá! Vim pelo site e quero saber mais." target="_blank" rel="noopener noreferrer" class="whatsapp-float anim-pulse-glow" aria-label="WhatsApp">
+   <svg viewbox="0 0 24 24" width="28" height="28" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+   </svg></a>
+  <script>
+// Mobile menu
+document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+  const menu = document.getElementById('mobileMenu');
+  menu.classList.toggle('hidden');
+});
+document.querySelectorAll('#mobileMenu a').forEach(a => a.addEventListener('click', () => document.getElementById('mobileMenu').classList.add('hidden')));
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Lucide icons
+lucide.createIcons();
+
+// Element SDK
+const defaultConfig = {
+  hero_title: 'Seu site profissional<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-blue-600 glow-text">sem custo inicial.</span>',
+  hero_subtitle: 'Design premium, responsivo, com WhatsApp integrado, hospedagem e manutenção. Tudo por uma assinatura simples.',
+  about_text: 'Somos especialistas em criar sites profissionais focados em conversão. Nossa abordagem combina design premium com estratégia de negócios, entregando páginas que realmente transformam visitantes em clientes. Sem complicação, sem custo inicial.',
+  cta_title: 'Pronto para ter seu<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-blue-600">site profissional?</span>',
+  footer_text: '© 2024 SitesPro. Todos os direitos reservados.',
+  background_color: '#030712',
+  surface_color: '#111827',
+  text_color: '#f3f4f6',
+  primary_action_color: '#2563eb',
+  secondary_action_color: '#3b82f6',
+  font_family: 'Outfit',
+  font_size: 16
+};
+
+window.elementSdk.init({
+  defaultConfig,
+  onConfigChange: async (config) => {
+    const c = { ...defaultConfig, ...config };
+    document.getElementById('heroTitle').innerHTML = c.hero_title;
+    document.getElementById('heroSubtitle').textContent = c.hero_subtitle;
+    document.getElementById('aboutText').textContent = c.about_text;
+    document.getElementById('ctaTitle').innerHTML = c.cta_title;
+    document.getElementById('footerText').textContent = c.footer_text;
+
+    document.body.style.backgroundColor = c.background_color;
+    document.body.style.color = c.text_color;
+    document.body.style.fontFamily = `${c.font_family}, Outfit, sans-serif`;
+
+    document.querySelectorAll('.bg-blue-600, .from-blue-600').forEach(el => {
+      el.style.backgroundColor = c.primary_action_color;
+    });
+
+    const base = c.font_size;
+    document.querySelectorAll('h1').forEach(el => el.style.fontSize = '');
+    document.querySelectorAll('h2').forEach(el => el.style.fontSize = `${base * 2}px`);
+    document.querySelectorAll('p').forEach(el => { if (!el.closest('li')) el.style.fontSize = `${base}px`; });
+  },
+  mapToCapabilities: (config) => {
+    const c = { ...defaultConfig, ...config };
+    const color = (key) => ({
+      get: () => c[key] || defaultConfig[key],
+      set: (v) => { c[key] = v; window.elementSdk.setConfig({ [key]: v }); }
+    });
+    return {
+      recolorables: [
+        color('background_color'),
+        color('surface_color'),
+        color('text_color'),
+        color('primary_action_color'),
+        color('secondary_action_color')
+      ],
+      borderables: [],
+      fontEditable: {
+        get: () => c.font_family || defaultConfig.font_family,
+        set: (v) => { c.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+      },
+      fontSizeable: {
+        get: () => c.font_size || defaultConfig.font_size,
+        set: (v) => { c.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+      }
+    };
+  },
+  mapToEditPanelValues: (config) => {
+    const c = { ...defaultConfig, ...config };
+    return new Map([
+      ['hero_title', c.hero_title],
+      ['hero_subtitle', c.hero_subtitle],
+      ['about_text', c.about_text],
+      ['cta_title', c.cta_title],
+      ['footer_text', c.footer_text]
+    ]);
+  }
+});
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9fbd5f816666f94d',t:'MTc3ODc5ODA5NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
